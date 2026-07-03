@@ -1,67 +1,135 @@
-সিনিয়র **Shopware (Shopware 6)** ডেভেলপার হিসেবে নিজেকে প্রস্তুত করার জন্য আপনার লার্নিং রোডম্যাপটি সাধারণ ডেভেলপারদের মতো শুধু "কোড কীভাবে লেখে" সেটার মধ্যে সীমাবদ্ধ থাকলে চলবে না। আপনাকে এর **Core Architecture, Performance, Enterprise Ecosystem, এবং Integration**-এর ওপর দখল আনতে হবে।
+# Shopware 6 — Global Market Learning Syllabus
 
-যেহেতু আপনি অলরেডি একজন সিনিয়র ব্যাকএন্ড ডেভেলপার (যেমন লারাভেল/পিএইচপি ব্যাকগ্রাউন্ড), তাই Shopware 6 এর **Symfony-based core** ধরা আপনার জন্য অনেক সহজ হবে।
-
-সবচেয়ে বেশি আউটপুট পাওয়ার জন্য একটি স্ট্র্যাটেজিক রোডম্যাপ নিচে দেওয়া হলো:
+This syllabus is laser-focused on what European (DACH, UK, Nordics) agencies and enterprises actually hire Shopware developers for. If you already have a senior PHP/Symfony background, this is the shortest path to being production-ready.
 
 ---
 
-## ফেজ ১: Core Architecture & Mastery (স্থায়িত্ব ও ভিত্তি)
+## Phase 1: Core Architecture (Interview Heavyweight)
 
-সিনিয়র রোলের জন্য ইন্টারভিউতে সবচেয়ে বেশি প্রশ্ন হয় আর্কিটেকচার থেকে। শপওয়ারের কোর মেকানিজমগুলো গভীরভাবে বুঝুন:
+Senior interviews center on architecture, not syntax. Master these three pillars:
 
-* **Dependency Injection & Service Container:** Shopware কীভাবে Symfony-এর DI কনটেইনার ব্যবহার করে এবং আপনি কীভাবে নিজস্ব ডেকোরেটর (`Service Decorators`) দিয়ে কোর সার্ভিস ওভাররাইড করবেন তা জানুন।
-* **The Data Abstraction Layer (DAL):** এটি Shopware-এর অন্যতম গুরুত্বপূর্ণ অংশ।
-* `EntityRepository`, `Criteria`, `SearchFilter`, `Aggregation` এর অ্যাডভান্সড ব্যবহার।
-* সরাসরি SQL কোয়েরি না লিখে DAL দিয়ে কীভাবে কমপ্লেক্স ডেটা রিলেশন হ্যান্ডেল করা হয়।
+### Dependency Injection & Service Container
+- How Shopware extends Symfony's DI container
+- Decorating core services (`service decoration`) without touching vendor code
+- Registering custom services in the DI container via `services.xml`
 
+### Data Abstraction Layer (DAL)
+This is the heart of Shopware. Every data operation flows through it.
+- `EntityRepository`, `Criteria`, `SearchFilter`, `Aggregation`
+- Writing complex filtered queries without raw SQL
+- Understanding entity definitions, field types, and associations
+- `EntityExtension` — adding fields to core entities without migration hacks
 
-* **Event-Driven Architecture:** `Business Events` এবং `System Events` এর পার্থক্য বুঝুন। `EventSubscriber` ব্যবহার করে কীভাবে শপওয়ারের ফ্লো (যেমন: Order Place, Payment Success) হ্যাক করা যায় তা আয়ত্ত করুন।
-
----
-
-## ফেজ ২: App System vs. Plugin System (Enterprise Choice)
-
-Shopware বর্তমানে ক্লাউড এবং সেলফ-হোস্টেড দুই দিকেই ফোকাস করছে। সিনিয়র হিসেবে আপনাকে দুটিরই সুবিধা-অসুবিধা জানতে হবে।
-
-* **Plugin System (Legacy/Extensive):** পিএইচপি দিয়ে ট্র্যাডিশনাল প্লাগইন ডেভেলপমেন্ট। এখানে **Composer** এবং শপওয়ারের লাইফসাইকেল মেথড (`install`, `activate`) নিয়ে কাজ করার অভিজ্ঞতা লাগবে।
-* **App System (Modern/Cloud-ready):** অ্যাপ সিস্টেম কীভাবে সম্পূর্ণ ডিকাপল্ড (Decoupled) উপায়ে **Webhooks** এবং **App Server** এর মাধ্যমে কাজ করে তা শিখুন। এটি জানা থাকলে আপনি শপওয়ার ক্লাউডের জন্য সলিউশন ডিজাইন করতে পারবেন।
-
----
-
-## ফেজ ৩: API-First & Headless Commerce
-
-Shopware একটি API-first প্ল্যাটফর্ম। সিনিয়র ডেভেলপারদের হেডলেস আর্কিটেকচারে দক্ষ হতে হয়।
-
-* **Store-API vs. Admin-API:** কোন API কখন এবং কেন ব্যবহার করবেন তার স্পষ্ট ধারণা রাখুন।
-* **Headless Setup:** Vue.js বা Nuxt.js (Shopware Frontends) অথবা React-ভিত্তিক কোনো ফ্রন্টএন্ডের সাথে Shopware-কে ব্যাকএন্ড হিসেবে কানেক্ট করার আর্কিটেকচারাল নলেজ তৈরি করুন।
+### Event-Driven Architecture
+- `Business Events` vs `System Events` — when to use which
+- Hooking into order placement, payment status changes, and cart operations via `EventSubscriber`
+- Building decoupled flows with the event system
 
 ---
 
-## ফেজ ৪: Advanced Admin Customization
+## Phase 2: Plugin System vs App System
 
-অ্যাডমিন প্যানেল কাস্টমাইজেশন ছাড়া বড় এন্টারপ্রাইজ প্রজেক্ট সম্ভব নয়।
+Shopware is pushing two extension models. Senior devs must know both and when to choose each.
 
-* **Vue.js in Admin:** Shopware Admin প্যানেল পুরোপুরি Vue.js দিয়ে তৈরি। নতুন মডিউল তৈরি করা, বিদ্যমান কম্পোনেন্ট ওভাররাইড করা (`override Component`) এবং স্টেট ম্যানেজমেন্ট বুঝতে হবে।
-* **Extension Points:** অ্যাডমিন ব্লকের নির্দিষ্ট জায়গায় নতুন বাটন বা ফিল্ড যুক্ত করার প্র্যাকটিস করুন।
+| | Plugin System | App System |
+|---|---|---|
+| **Runtime** | PHP inside Shopware | External, language-agnostic |
+| **Deployment** | Composer, custom/plugins | Shopware Cloud Store |
+| **Communication** | Direct API calls | Webhooks + App Server |
+| **Lifecycle** | `install`, `activate`, `update`, `deactivate` methods | Registration + webhook handshake |
+| **Use case** | Deep integrations, admin customization | Cloud-ready, multi-tenant SaaS |
+
+- Know the lifecycle method signatures and their execution order
+- Understand the App System registration flow: manifest.xml → registration webhook → event webhooks
+- Can articulate trade-offs to a client or architect
 
 ---
 
-## ফেজ ৫: Performance, Scaling & B2B (সিনিয়র স্পেশাল)
+## Phase 3: API-First & Headless Commerce
 
-ইন্টারভিউতে আপনাকে টিকিয়ে রাখবে এই সেকশনটি:
+Shopware is API-first. The Storefront (Twig) is just one possible consumer.
 
-* **Caching Strategy:** HTTP Cache, Varnish Integration, এবং Redis কন্টেইনারাইজেশন।
-* **Message Queue:** ব্যাকগ্রাউন্ড টাস্ক (যেমন: ইমেইল পাঠানো, ইনডেক্সিং, স্টক আপডেট) হ্যান্ডেল করার জন্য **Symfony Messenger** এবং RabbitMQ-এর ব্যবহার।
-* **Shopware B2B Suite:** এন্টারপ্রাইজ লেভেলে B2B প্রজেক্টের জন্য বাজেট, কোটেশন এবং রাইটস ম্যানেজমেন্ট কীভাবে কাজ করে তার ধারণা রাখা।
+### Store-API vs Admin-API
+- **Store-API:** Customer-facing, rate-limited, sales-channel-scoped. For storefronts, mobile apps, headless frontends.
+- **Admin-API:** Admin panel use only. Full CRUD across all entities. Requires OAuth token with admin scope.
+- Know the authentication flow for both (context token vs OAuth).
+
+### Headless / Composable Commerce
+- Shopware as a backend with **Vue/Nuxt (Shopware Frontends)** or **React/Next.js** consuming the Store-API
+- Understanding CORS, context tokens, and sales channel domain routing in a headless setup
+- CMS pages via API (Shopware's Shopping Experiences / Layout Composer)
 
 ---
 
-## ইন্টারভিউ ক্র্যাক করার শর্টকাট অ্যাকশন প্ল্যান (সর্বোচ্চ আউটপুটের জন্য)
+## Phase 4: Admin Customization (Vue.js)
 
-১. **অফিসিয়াল ডকুমেন্টেশন স্ক্রিনিং:** Shopware Developer Documentation-এর *Concepts* সেকশনটি এ টু জেড রিডিং পড়ুন। কোডিংয়ের চেয়ে কনসেপ্ট বোঝা জরুরি।
-২. **একটি ডেমো প্রজেক্ট (Open Source):** নিজে একটি প্লাগইন বা অ্যাপ বানান যা কোনো একটি থার্ড-পার্টি ERP বা পেমেন্ট গেটওয়ের সাথে শপওয়ারকে কানেক্ট করে। এটি আপনার গিটহাবে রাখুন।
-৩. **Shopware Academy Certification:** যদি সম্ভব হয়, Shopware-এর অফিসিয়াল **"Certified Advanced Developer"** বা **"Certified Extension Developer"** এক্সামের সিলেবাস ফলো করে পড়াশোনা করুন। সার্টিফিকেট না নিলেও সিলেবাসটি আপনাকে ইন্টারভিউয়ের জন্য ১০০% রেডি করবে।
-৪. **Symfony-তে রিভিশন:** যেহেতু Shopware-এর নিচে Symfony রান করে, তাই Symfony-এর রাউটিং, রিকোয়েস্ট-রেসপন্স লাইফসাইকেল এবং কনফিগারেশন (`YAML/XML`) ঝালিয়ে নিন।
+The admin is a full Vue.js SPA. Enterprise projects always need admin tweaks.
 
-আপনার ব্যাকএন্ড এঞ্জিনিয়ারিং এক্সপেরিয়েন্সের সাথে এই নির্দিষ্ট টপিকগুলো কানেক্ট করতে পারলে সিনিয়র রোলের ইন্টারভিউতে আপনি খুব সহজেই লিড নিতে পারবেন।
+- Creating custom admin modules with `main.js`, `index.js`, and route registration
+- Overriding existing components (`component overrides`) — e.g., adding a field to the product detail page
+- Admin extension points: `sw-product-detail`, `sw-order-detail`, etc.
+- State management with the admin's Vuex store
+- Admin API communication patterns
+
+---
+
+## Phase 5: Performance, Scaling & B2B (What Sells You as Senior)
+
+### Caching
+- HTTP cache layer (reverse proxy) with Varnish or the built-in Symfony HTTP cache
+- Redis for session, cache, and message queue storage
+- Cache invalidation strategies (tag-based invalidation via the DAL)
+
+### Message Queue
+- Symfony Messenger + RabbitMQ for async processing
+- Common consumers: email dispatch, Elasticsearch indexing, stock updates, order export
+- Configuring `messenger.yaml` and understanding transport routing
+
+### B2B Suite (Enterprise Edge)
+- Multi-customer, multi-employee hierarchy
+- Budget management per customer/sub-customer
+- Quote/offer workflows
+- Rights and role management across organizational structures
+
+---
+
+## Phase 6: Real-World Integration Patterns
+
+### ERP / PIM / CRM Sync
+- SAP, Microsoft Dynamics, Odoo → Order + Stock + Customer sync
+- Akeneo / Pimcore → Product + Category + Media import
+- Common patterns: scheduled sync, webhook-driven, message-queue-based
+
+### Payment & Shipping Gateways
+- European heavy-hitters: Klarna, Mollie, Stripe, Adyen (Payments)
+- DHL, DPD, DHL Parcel, Sendcloud (Shipping)
+- Know the plugin-based approach (payment handler, shipping method) and the API-only approach
+
+### External APIs & Web Services
+- Building a middleware that transforms Shopware data to the target system's format
+- Handling rate limits, retries, and data consistency
+
+---
+
+## What Agencies Actually Assign to Developers
+
+| Task | Frequency | Level |
+|---|---|---|
+| Custom plugin development (business logic, cart rules, discount engines) | Very High | Mid–Senior |
+| Third-party API integration (ERP, PIM, payment, shipping) | Very High | Mid–Senior |
+| Admin panel customization (new modules, field overrides) | High | Mid |
+| Performance optimization (DAL queries, caching, queue tuning) | Medium | Senior |
+| Version upgrades and migration (6.x → newer 6.x) | Medium | Senior |
+| Headless storefront setup (Shopware Frontends / Next.js + Store-API) | Growing | Senior |
+| App System / Cloud Store development | Growing | Senior |
+| Theme / Twig template tweaks | Low (dedicated frontend devs do this) | Junior–Mid |
+
+---
+
+## Action Plan (Maximum Output in Minimum Time)
+
+1. **Read the Concepts section** of the official Shopware Developer Documentation cover-to-cover. Understanding beats coding.
+2. **Build one open-source plugin.** Pick one: a payment gateway, an ERP connector, or a custom discount engine. Put it on GitHub.
+3. **Follow the certification syllabus** — even if you don't take the exam, the "Certified Advanced Developer" curriculum is the gold standard for interview prep.
+4. **Brush up on Symfony:** routing, request-response lifecycle, YAML/XML config, compiler passes, and tagged services.
+5. **Hands-on with a headless demo:** Wire up Shopware Frontends (Nuxt) or a React storefront to the Store-API.
