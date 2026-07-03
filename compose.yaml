@@ -1,0 +1,13 @@
+services:
+  shopware:
+    image: dockware/dev:latest
+    container_name: shopware_fresh_dev
+    ports:
+      - "8095:80"
+      - "443:443"
+      - "8888:8888"
+      - "9999:9999"
+    environment:
+      - XDEBUG_ENABLED=0
+    volumes:
+      - ./src/html:/var/www/html

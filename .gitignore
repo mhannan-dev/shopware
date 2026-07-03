@@ -1,0 +1,11 @@
+.qwen/
+src/html.tar
+src/html/vendor/
+src/html/var/cache/
+src/html/var/log/
+src/html/public/bundles/
+src/html/public/theme/
+src/html/.env.local
+src/html/config/jwt/*.pem
+src/html/C*
+src/html/install.lock
